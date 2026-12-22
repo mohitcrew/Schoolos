@@ -1,0 +1,16 @@
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/school_os}
+    driver-class-name: org.postgresql.Driver
+    username: ${SPRING_DATASOURCE_USERNAME:sos_app}
+    password: ${SPRING_DATASOURCE_PASSWORD:sos_dev_password}
+  flyway:
+    enabled: true
+    locations: classpath:db/migration,classpath:db/pg
+
+sos:
+  expose-dev-otp: false
+  redis:
+    enabled: ${SOS_REDIS_ENABLED:true}
+  rls:
+    enabled: true

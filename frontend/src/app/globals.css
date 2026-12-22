@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --canvas: #FAF9F5;
+  --card: #FFFFFF;
+  --subtle: #F2F0EA;
+  --hairline: #E5E2DA;
+  --pine: #1B4332;
+  --pine-hover: #143326;
+  --pine-soft: #EAF2EE;
+  --ochre: #B45309;
+  --ochre-soft: #FEF3C7;
+  --ink: #1C1917;
+  --muted: #57534E;
+}
+
+body {
+  background-color: var(--canvas);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--pine);
+  outline-offset: 2px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF;
+  }
+}

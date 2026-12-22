@@ -1,0 +1,33 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: school-os-backend
+  datasource:
+    url: jdbc:h2:mem:sos_dev;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+sos:
+  jwt:
+    secret: ${SOS_JWT_SECRET:dev-only-school-os-jwt-secret-key-minimum-32-bytes-long-2026}
+    expiration-minutes: ${SOS_JWT_EXPIRATION_MINUTES:720}
+  expose-dev-otp: ${SOS_EXPOSE_DEV_OTP:true}
+  redis:
+    enabled: ${SOS_REDIS_ENABLED:false}
+  rls:
+    enabled: ${SOS_RLS_ENABLED:false}
+  webhook:
+    payment-secret: ${SOS_PAYMENT_WEBHOOK_SECRET:dev-payment-hmac-secret}
