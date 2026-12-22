@@ -1,0 +1,2 @@
+Bug ID,Title,Classification (Defect / Usability / Feature Request),Severity,Priority,Environment Details,Description,Steps to Reproduce,Expected Result,Actual Result,Screenshot / Recording,Retest Status
+BUG-001,[Example Template - Replace with Confirmed Bug],Defect,High,P1,"OS: Windows 11 | VS Code: [ver] | Code0: [ver] | Repo: mohitcrew/school-os",[Clear summary of the issue observed],1. ... 2. ... 3. ...,[What should happen],[What actually happened],[Attach path/link],Open
