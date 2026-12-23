@@ -1,31 +1,16 @@
 services:
-  postgres:
-    image: postgres:16-alpine
-    container_name: sos-postgres
-    environment:
-      POSTGRES_DB: school_os
-      POSTGRES_USER: sos_app
-      POSTGRES_PASSWORD: sos_dev_password
+  mongodb:
+    image: mongo:7
+    container_name: schoolos-mongodb
     ports:
-      - "5432:5432"
+      - "27017:27017"
     volumes:
-      - sos_pgdata:/var/lib/postgresql/data
+      - schoolos_mongodata:/data/db
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U sos_app -d school_os"]
-      interval: 5s
-      timeout: 5s
-      retries: 10
-
-  redis:
-    image: redis:7-alpine
-    container_name: sos-redis
-    ports:
-      - "6379:6379"
-    healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
-      interval: 5s
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
       timeout: 5s
       retries: 5
 
 volumes:
-  sos_pgdata:
+  schoolos_mongodata:
